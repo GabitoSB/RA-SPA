@@ -1,0 +1,51 @@
+CÓMO PONER FOTOS Y VIDEOS
+==========================
+
+Copia los archivos y, si la página está corriendo (npm run dev), se actualiza sola.
+Los nombres de gravilla, ripio, etc. tienen que coincidir. El resto puede llamarse como quieras.
+
+1. Foto grande de arriba (hero)
+   src/assets/hero.jpg
+   También: hero.png, hero.webp, hero.avif
+   Video de fondo, opcional: src/assets/hero.mp4 (o hero.webm)
+   Horizontal, ideal 1920x1080. Si hay video y foto, el video queda de fondo y la foto de poster.
+
+2. Logo, opcional
+   src/assets/logo.png
+   También: logo.svg, logo.webp, logo.jpg, logo.avif
+   Si no hay logo, se muestra "RA".
+
+3. Foto de cada árido
+   Carpeta: src/assets/materiales/
+   gravilla.jpg
+   ripio.jpg
+   bolones.jpg
+   arena.jpg          (también sirve arena-de-planta.jpg)
+   base.jpg           (también sirve base-estabilizada.jpg)
+   maicillo.jpg
+   tierra.jpg         (también sirve tierra-vegetal.jpg)
+   integral.jpg
+   Puedes usar .png, .webp o .avif en vez de .jpg.
+
+4. Foto de cada servicio, opcional
+   Carpeta: src/assets/servicios/
+   retroexcavadora.jpg
+   aridos.jpg
+   escombro.jpg
+   nivelacion.jpg
+   limpieza.jpg
+   demolicion.jpg
+
+5. Galería de fotos
+   Carpeta: src/assets/galeria/
+   Cualquier .jpg, .png, .webp o .avif.
+   El nombre del archivo se muestra como pie. Ejemplo: carga-de-ripio.jpg → "Carga de ripio".
+
+6. Videos de la galería
+   Carpeta: src/assets/videos/
+   Archivos .mp4 o .webm.
+   Conviene que pesen poco (ideal bajo 20 MB). No se reproducen solos, para no gastar datos del visitante.
+
+Número de WhatsApp, correo, dirección y horarios:
+   src/config.js
+   WhatsApp ejemplo: 56912345678
