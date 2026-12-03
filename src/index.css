@@ -479,24 +479,29 @@ section[id] {
 }
 
 .service-visual {
+  position: relative;
   aspect-ratio: 16 / 9;
   display: grid;
   place-items: center;
+  overflow: hidden;
   background: #f6ecdf;
   color: var(--accent-deep);
 }
 
-.service-visual:not(:has(img)) {
-  aspect-ratio: auto;
-  min-height: 92px;
-}
-
 .service-visual img,
-.swatch img,
-.shot img {
+.swatch img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.service-visual .badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
 }
 
 .icon {
@@ -506,9 +511,16 @@ section[id] {
 
 .service-body,
 .material-body {
-  display: grid;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   gap: 8px;
   padding: 18px 18px 20px;
+}
+
+.service-body p:not(.badge),
+.material-body p {
+  min-height: 4.5em;
 }
 
 .index {
@@ -543,7 +555,8 @@ section[id] {
 }
 
 .card-link {
-  margin-top: 4px;
+  margin-top: auto;
+  padding-top: 8px;
   color: var(--accent-deep);
   font-weight: 600;
   text-decoration: none;
@@ -572,25 +585,13 @@ section[id] {
 .swatch {
   position: relative;
   aspect-ratio: 4 / 3;
+  overflow: hidden;
   background-color: var(--swatch);
   background-image:
     radial-gradient(rgba(0, 0, 0, 0.22) 0.8px, transparent 0.95px),
     radial-gradient(rgba(255, 255, 255, 0.32) 0.7px, transparent 0.85px);
   background-size: 8px 8px, 13px 13px;
   background-position: 0 0, 4px 6px;
-}
-
-.unit {
-  position: absolute;
-  left: 10px;
-  bottom: 10px;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: rgba(20, 16, 12, 0.78);
-  color: white;
-  font-family: var(--display);
-  font-size: 1rem;
-  letter-spacing: 0.04em;
 }
 
 .stats {
@@ -663,88 +664,65 @@ section[id] {
   color: rgba(247, 243, 236, 0.76);
 }
 
-.photo-grid,
-.video-grid {
-  display: grid;
-  gap: 12px;
+.viewer {
   margin-top: 28px;
 }
 
-.photo-grid {
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.shot {
-  position: relative;
-  padding: 0;
-  border: 0;
-  border-radius: 16px;
+.viewer-frame {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
-  cursor: pointer;
-  background: #2a241e;
-  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  background: #0c0b0a;
 }
 
-.shot span,
-.video-grid figcaption,
-.lightbox figcaption {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  align-items: center;
-}
-
-.shot span {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 28px 12px 10px;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
-  color: white;
-  text-align: left;
-}
-
-.video-grid {
-  grid-template-columns: repeat(2, 1fr);
-}
-
-.video-grid video,
-.lightbox img {
+.viewer-frame img,
+.viewer-frame video {
   width: 100%;
-  border-radius: 16px;
-  background: black;
+  height: 100%;
+  object-fit: contain;
+  background: #0c0b0a;
 }
 
-.video-grid figcaption {
-  margin-top: 8px;
-  color: rgba(247, 243, 236, 0.8);
+.viewer-bar {
+  display: grid;
+  grid-template-columns: 140px 1fr 140px;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  margin-top: 12px;
 }
 
-.lightbox {
-  width: min(1100px, 94vw);
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: white;
+.viewer-bar p {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  text-align: center;
 }
 
-.lightbox::backdrop {
-  background: rgba(10, 8, 7, 0.88);
+.viewer-bar strong {
+  font-size: 1.05rem;
 }
 
-.lightbox figcaption {
-  margin-top: 10px;
+.viewer-bar span {
+  color: rgba(247, 243, 236, 0.62);
+  font-size: 0.85rem;
 }
 
-.lightbox button {
-  border: 0;
+.viewer-bar button {
+  min-height: 44px;
+  border: 1px solid rgba(247, 243, 236, 0.28);
   border-radius: 999px;
-  background: white;
-  color: var(--ink);
-  min-height: 36px;
-  padding: 0 14px;
+  background: transparent;
+  color: var(--cream);
+  font: inherit;
+  font-weight: 600;
   cursor: pointer;
+}
+
+.viewer-bar button:hover {
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .contact-grid {
@@ -931,8 +909,7 @@ section[id] {
     grid-template-columns: 1fr 1fr;
   }
 
-  .material-grid,
-  .photo-grid {
+  .material-grid {
     grid-template-columns: 1fr 1fr;
   }
 
@@ -1023,7 +1000,6 @@ section[id] {
   .contact-grid,
   .steps,
   .stats,
-  .video-grid,
   .form-row,
   .footer-grid,
   .legal {
@@ -1031,9 +1007,17 @@ section[id] {
     flex-direction: column;
   }
 
-  .material-grid,
-  .photo-grid {
+  .material-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .viewer-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .viewer-bar p {
+    grid-column: 1 / -1;
+    order: -1;
   }
 
   .section {

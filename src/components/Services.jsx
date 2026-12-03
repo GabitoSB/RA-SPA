@@ -9,11 +9,10 @@ export default function Services() {
       <div className="wrap">
         <div className="section-head">
           <p className="eyebrow">01 — Servicios</p>
-          <h2>Faenas y despacho</h2>
+          <h2>Faenas</h2>
           <p>
-            Arriendo de maquinaria, venta de áridos y trabajos de terreno en
-            San Bernardo. El valor se cotiza según volumen, distancia y tipo de
-            faena.
+            Arriendo de retroexcavadora, venta de áridos y trabajos de terreno
+            en San Bernardo.
           </p>
         </div>
         <div className="service-grid">
@@ -30,13 +29,13 @@ export default function Services() {
                   ) : (
                     <ServiceIcon id={service.id} />
                   )}
+                  {service.badge && <p className="badge">{service.badge}</p>}
                 </div>
                 <div className="service-body">
                   <span className="index">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <h3>{service.title}</h3>
-                  {service.badge && <p className="badge">{service.badge}</p>}
                   <p>{service.text}</p>
                   <a
                     className="card-link"

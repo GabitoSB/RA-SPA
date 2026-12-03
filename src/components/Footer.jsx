@@ -37,8 +37,7 @@ export default function Footer() {
       </div>
       <div className="wrap legal">
         <p>
-          © {year} {site.legalName}. Los trabajos y despachos se confirman por
-          cotización.
+          © {year} {site.legalName}. San Bernardo, {site.region}.
         </p>
         <a href="#inicio">Volver arriba</a>
       </div>

@@ -10,8 +10,8 @@ export default function Materials() {
           <p className="eyebrow">02 — Áridos</p>
           <h2>Materiales a la venta</h2>
           <p>
-            Se vende por metro cúbico. El despacho se cotiza aparte, según
-            volumen y distancia.
+            Gravilla, ripio, bolones, arena de planta, base estabilizada,
+            maicillo, tierra vegetal e integral.
           </p>
         </div>
         <div className="material-grid">
@@ -27,7 +27,6 @@ export default function Materials() {
                   style={{ "--swatch": material.swatch }}
                 >
                   {image && <img src={image} alt="" />}
-                  <span className="unit">m³</span>
                 </div>
                 <div className="material-body">
                   <h3>{material.title}</h3>

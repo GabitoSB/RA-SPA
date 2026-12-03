@@ -9,7 +9,7 @@ export const site = {
   comuna: "San Bernardo",
   region: "Región Metropolitana",
   country: "Chile",
-  whatsapp: "",
+  whatsapp: "56987512694",
   email: "",
   address: "",
   hours: "Horario a coordinar",

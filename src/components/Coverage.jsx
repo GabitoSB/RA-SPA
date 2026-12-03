@@ -23,8 +23,7 @@ export default function Coverage() {
           <p className="eyebrow">03 — Zona</p>
           <h2>Trabajamos en {site.comuna}</h2>
           <p>
-            La base está en {site.comuna}, {site.region}. Despachos y faenas en
-            otras comunas se cotizan según distancia y volumen.
+            La base está en {site.comuna}, {site.region}.
           </p>
         </div>
         <div className="stats">

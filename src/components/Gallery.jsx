@@ -1,18 +1,28 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { media, prettyName } from "../media";
 
-export default function Gallery() {
-  const dialogRef = useRef(null);
-  const [active, setActive] = useState(null);
-  const hasPhotos = media.galeria.length > 0;
-  const hasVideos = media.videos.length > 0;
+const items = [
+  ...media.galeria.map((photo) => ({
+    kind: "photo",
+    src: photo.src,
+    name: photo.name,
+  })),
+  ...media.videos.map((video) => ({
+    kind: "video",
+    src: video.src,
+    name: video.name,
+  })),
+];
 
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (active && !dialog.open) dialog.showModal();
-    if (!active && dialog.open) dialog.close();
-  }, [active]);
+export default function Gallery() {
+  const [index, setIndex] = useState(0);
+  const total = items.length;
+  const current = items[index];
+
+  function go(next) {
+    if (!total) return;
+    setIndex((next + total) % total);
+  }
 
   return (
     <section className="section gallery" id="galeria">
@@ -23,60 +33,48 @@ export default function Gallery() {
           <p>Fotos y videos de cargas, terrenos y trabajos con máquina.</p>
         </div>
 
-        {!hasPhotos && !hasVideos && (
+        {!current && (
           <div className="empty">
             <p>La galería se publica cuando estén las fotos y los videos.</p>
           </div>
         )}
 
-        {hasPhotos && (
-          <div className="photo-grid">
-            {media.galeria.map((photo) => (
-              <button
-                type="button"
-                className="shot"
-                key={photo.src}
-                onClick={() => setActive(photo)}
-              >
-                <img src={photo.src} alt={prettyName(photo.name)} />
-                <span>{prettyName(photo.name)}</span>
+        {current && (
+          <div className="viewer">
+            <div className="viewer-frame">
+              {current.kind === "photo" ? (
+                <img
+                  key={current.src}
+                  src={current.src}
+                  alt={prettyName(current.name)}
+                />
+              ) : (
+                <video
+                  key={current.src}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  src={current.src}
+                />
+              )}
+            </div>
+            <div className="viewer-bar">
+              <button type="button" onClick={() => go(index - 1)}>
+                Anterior
               </button>
-            ))}
-          </div>
-        )}
-
-        {hasVideos && (
-          <div className="video-grid">
-            {media.videos.map((video) => (
-              <figure key={video.src}>
-                <video controls playsInline preload="metadata" src={video.src} />
-                <figcaption>{prettyName(video.name)}</figcaption>
-              </figure>
-            ))}
+              <p>
+                <strong>{prettyName(current.name)}</strong>
+                <span>
+                  {index + 1} / {total}
+                </span>
+              </p>
+              <button type="button" onClick={() => go(index + 1)}>
+                Siguiente
+              </button>
+            </div>
           </div>
         )}
       </div>
-
-      <dialog
-        className="lightbox"
-        ref={dialogRef}
-        onClose={() => setActive(null)}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) event.currentTarget.close();
-        }}
-      >
-        {active && (
-          <figure>
-            <img src={active.src} alt={prettyName(active.name)} />
-            <figcaption>
-              <span>{prettyName(active.name)}</span>
-              <button type="button" onClick={() => dialogRef.current?.close()}>
-                Cerrar
-              </button>
-            </figcaption>
-          </figure>
-        )}
-      </dialog>
     </section>
   );
 }
